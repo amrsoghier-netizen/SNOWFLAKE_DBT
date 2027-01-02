@@ -7,7 +7,7 @@ WITH CTE AS (
     {{ get_season('started_at')}} AS SEASON
 
 
-    from {{ source('demo', 'bike') }}
+    from {{ ref('stg_bike') }}
     where started_at !='started_at'
 )
 select * from CTE

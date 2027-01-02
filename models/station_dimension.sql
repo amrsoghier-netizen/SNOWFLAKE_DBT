@@ -4,7 +4,7 @@ WITH BIKE AS(
     START_STATION_NAME as STATION_NAME,
     start_lat as STATION_LAT,
     start_lng as STATION_LNG
-    from  {{ source('demo', 'bike') }}
+    from  {{ ref('stg_bike') }}
     where started_at !='started_at'
 )
 select * from bike
